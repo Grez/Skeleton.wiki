@@ -9,7 +9,7 @@ Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dv
 
 - rozdělen na tři části IndexModule / AdminModule / GameModule
 - helpery pro templaty jsou v `Teddy\TemplateHelpers`
-- classy `\Game` extendují `\Teddy`, ale samotné `\Game` jsou prázdné (slouží pro modifikaci ve Skeletonu)
+- Třídy začínající namespace `Game` zpravidla rozšiřují třídy `Teddy`, ale samotné `Game` jsou prázdné (slouží pro modifikaci ve Skeletonu)
 
 **Správa uživatelů**
 
