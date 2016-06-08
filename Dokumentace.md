@@ -5,64 +5,66 @@ Viz zde: https://github.com/Grez/Skeleton/tree/master/install
 ## API
 
 - [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
-- Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
-### Teddy
+- Skeleton si přes Composer nahraje několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
+
+### Teddy\Teddy
 - rozdělen na tři části IndexModule / AdminModule / GameModule
-- helpery pro templaty jsou v `Teddy\TemplateHelpers`
 - Třídy začínající namespace `Game` zpravidla rozšiřují třídy `Teddy`, ale samotné `Game` jsou prázdné (slouží pro modifikaci ve Skeletonu)
+- helpery pro templaty jsou v `Teddy\TemplateHelpers`
 
 **Správa uživatelů**
 
 - registrace, přihlašování `\Teddy\IndexModule\Presenters\HomepagePresenter`
 - zapomenutá hesla `Teddy\IndexModule\Presenters` (umožňuje vygenerování tokenu pro změnu hesla)
-- nastavení detailů uživatele, změna hesla, změna e-mailu `\Teddy\Game\Components\`, to stejné + mazání/obnovování v administraci `Teddy\AdminModule\Components\User\`
+- nastavení detailů uživatele, změna hesla, změna e-mailu `\Teddy\Game\Components\`, mazání hráčů / obnovování / přihlašování admina za hráče, změna jejich údaje je poté v `Teddy\AdminModule\Components\User\` a `Teddy\AdminModule\Presenters\UsersPresenter`
 - správa administrátorů `Teddy\AdminModule\Presenters\AdminsPresenter`
-- správa uživatelů pro administrátory `Teddy\AdminModule\Presenters\UsersPresenter`
 
 **Antimulti**
 - banování IP `Teddy\AdminModule\Presenters\BansPresenter`
 - inspector (procházení (ne)úspěšných přihlášení uživatelů a informací k nim) `Teddy\AdminModule\Presenters\BansPresenter`
 - loguje se při přihlášení `Teddy\Entities\User\LoginListener`, loguje čas, IP, vygenerovanou cookie, vygenerovaný [fingerprint](https://github.com/Valve/fingerprintjs2) hash
+- při mnoha pokusech v nějakém časovém období automaticky banuje přihlašování z té IP adresy
 
 **Pošta**
-- odesílání pošty, čtení pošty, mazání pošty příjemcem / odesilatelem, vše v `Teddy\Entities\PM` a `Teddy\GameModule\Presenters\MessagesPresenter`
+- odesílání, čtení, mazání příjemcem / odesílatelem, vše v `Teddy\Entities\PM` a `Teddy\GameModule\Presenters\MessagesPresenter`
 
 **Fóra**
-- různá fóra, jména v `Teddy\Entities\Forums\Forum::$forums`, aktivní se dávají v administraci
-- přístupy se řeší `Teddy\Entities\Forums\Forum::canView(Player $user) a ::canWrite(Player $user)`
+- různá fóra, jména v `Teddy\Entities\Forums\Forum::$forums`
+- vytvářejí se přímo v databázi (tabulka `forum`)
+- práva pro přístupy se řeší `Teddy\Entities\Forums\Forum::canView(Player $user)` a `::canWrite(Player $user)`
 - posílání zpráv na fórum, mazání, počet nepřečtených zpráv (celkově i jednotlivá fóra `Forum::countUnreadPostsForUser($user)`)
 
 **Logování**
-- systém o sobě umí sbírat informace `Teddy\Console\GenerateDetailedStatsCommand a GenerateDailyStatsCommand`
-- `DetailedStats` sbírají každou minutu počet online/celkový/aktivní počet hráčů a zátěž serveru, `DailyStats` z toho pak o půlnoci udělají denní výcuc
+- systém o sobě umí sbírat informace v `Teddy\Console\GenerateDetailedStatsCommand a GenerateDailyStatsCommand`
+- `DetailedStats` sbírají počet online/celkový/aktivní počet hráčů a zátěž serveru, `DailyStats` z toho pak o půlnoci udělají denní výcuc
 - ten se dá poté zobrazit v administraci pomocí `Teddy\AdminModule\Components\StatsControl` (využívá [Chart.js](https://github.com/chartjs/Chart.js))
 - `Teddy\Entities\Logs\UserLog` umožňuje logovat akce uživatelů/adminů (admin akce se poté zobrazují v `MainPresenter` v administraci)
 
 **Donate systém (Coins)**
-- umožňuje přidávat uživatelům "pytlíky se zlaťáky" `Teddy\Entities\Coins\`
-- Pytlík může vydržet různou dobu, obsahuje vždy nějaký počet zlaťáků
-- zatím není na nic napojené, jen si drží informaci o počtu zlaťáků a má obslužné funkce typu `useCoins($amount, Player $player)` (spotřebovává to podle expirace pytlíků)
+- umožňuje přidávat uživatelům "sáčky zlaťáků" `Teddy\Entities\Coins\`
+- sáček může vydržet různou dobu, obsahuje vždy nějaký počet zlaťáků
+- zatím není na nic napojené, uživatel si jen drží informaci o počtu zlaťáků a existují obslužné funkce typu `useCoins($amount, Player $player)` (spotřebovává zlaťáky dle expirace sáčků)
 
 **CLI skripty**
 - využívá [Kdyby/Console](https://github.com/kdyby/console), základní třída `Teddy\Console\BaseCommand` pro Crony `Teddy\Console\CronCommand`
 - spouští se přes `php www/index.php __COMMAND__`
 
-### Publisher
+### Teddy\Publisher
 - Composer nahrává věci do neveřejné `/vendor` složky => je potřeba je přesunout ven do `/www`, od toho je Publisher
 - popis configu je v [repozitáři](https://github.com/grez/publisher)
 
-### Map
+### Teddy\Map
 - stará se o obsluhu mapy
 - jedna `\Teddy\Map\Map` se skládá z různých `Position`
-- je vždy čtvercová, prostředek je v souřadnici `O;O`
+- je vždy čtvercová, prostředek je v souřadnici `O;O`, mapa si drží svůj `radius` a podle si vykresluje pozice
 - `MapService` umožňuje generovat/zvětšovat mapy...
-- umožňuje hledání nejkratší cesty na mapě pomocí knihovny `astar.js` a Web Workers `pathfinding.workers.js`
+- `pathfinding.workers.js` umožňují hledání nejkratší cesty - pomocí Web Workers na pozadí využívají [astar.js](https://github.com/bgrins/javascript-astar) knihovnu
 
-### WebSockets
-- má `Controller`, který obstarává příchozí zprávy a dává odpověď
-- `Controller` obsahuje metodu `authorize`, která se volá vždy při připojení na WS server (tady jen vrací TRUE, je potřeba napojit na databázi / podobně)
-- (ve skeletonu se k autorizaci používá ID a ApiKey v cookie)
+### Teddy\WebSockets
+- má `Controller`, který zpracovává příchozí zprávy od klienta (může být buď přímo uživatel, nebo i server) a případně posílá nějakou zprávu dál
+- `Controller` obsahuje metodu `authorize`, která se volá vždy při připojení na WS server (samotná Teddy\WebSockets knihovna vrací vždy `TRUE`, předpokládá se, že se ta metoda přepíše v projektu)
+- (ve Skeletonu je to již hotovo, k autorizaci se používá ID a ApiKey, které se drží v cookie)
 
-### Skeleton
+### Teddy\Skeleton
 - spojuje všechny tyto knihovny dohromady
-- vezme jádro Teddy, ke kterému do hry na Homepage vloží Mapu z `Map`, chat využívající WebSockets
+- vezme jádro Teddy, ke kterému do hry na Main stránku vloží Mapu z `Map`, chat využívající WebSockets
