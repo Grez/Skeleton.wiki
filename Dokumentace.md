@@ -4,6 +4,7 @@ See: https://github.com/Grez/Skeleton/tree/master/install
 
 ## API
 
+Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
 ### Teddy
 
 - rozdělen na tři části IndexModule / AdminModule / GameModule
@@ -39,9 +40,28 @@ See: https://github.com/Grez/Skeleton/tree/master/install
 
 **Donate systém (Coins)**
 - umožňuje přidávat uživatelům "pytlíky se zlaťáky" `Teddy\Entities\Coins\`
-- zatím není na nic napojené, jen si drží informaci o počtu zlaťáků a má obslužné funkce typu `useCoins($amount, Player $player)`
+- Pytlík může vydržet různou dobu, obsahuje vždy nějaký počet zlaťáků
+- zatím není na nic napojené, jen si drží informaci o počtu zlaťáků a má obslužné funkce typu `useCoins($amount, Player $player)` (spotřebovává to podle expirace pytlíků)
 
-**Console**
+**CLI skripty**
 - využívá [Kdyby/Console](https://github.com/kdyby/console), základní třída `Teddy\Console\BaseCommand` pro Crony `Teddy\Console\CronCommand`
 - spouští se přes `php www/index.php __COMMAND__`
 
+### Publisher
+- Composer nahrává věci do neveřejné `/vendor` složky => je potřeba je přesunout ven do `/www`, od toho je Publisher
+
+### Map
+- stará se o obsluhu mapy
+- jedna `\Teddy\Map\Map` se skládá z různých `Position`
+- je vždy čtvercová, prostředek je v souřadnici `O;O`
+- `MapService` umožňuje generovat/zvětšovat mapy...
+- umožňuje hledání nejkratší cesty na mapě pomocí knihovny `astar.js` a Web Workers `pathfinding.workers.js`
+
+### WebSockets
+- má `Controller`, který obstarává příchozí zprávy a dává odpověď
+- `Controller` obsahuje metodu `authorize`, která se volá vždy při připojení na WS server (tady jen vrací TRUE, je potřeba napojit na databázi / podobně)
+- (ve skeletonu se k autorizaci používá ID a ApiKey v cookie)
+
+### Skeleton
+- spojuje všechny tyto knihovny dohromady
+- vezme jádro Teddy, ke kterému do hry na Homepage vloží Mapu z `Map`, chat využívající WebSockets
