@@ -2,11 +2,11 @@
 
 Viz zde: https://github.com/Grez/Skeleton/tree/master/install
 
-## API - [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
+## API
 
-Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
+- [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
+- Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
 ### Teddy
-
 - rozdělen na tři části IndexModule / AdminModule / GameModule
 - helpery pro templaty jsou v `Teddy\TemplateHelpers`
 - Třídy začínající namespace `Game` zpravidla rozšiřují třídy `Teddy`, ale samotné `Game` jsou prázdné (slouží pro modifikaci ve Skeletonu)
