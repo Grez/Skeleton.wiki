@@ -1,6 +1,6 @@
-# HOW TO INSTALL
+# Instalace
 
-See: https://github.com/Grez/Skeleton/tree/master/install
+Viz zde: https://github.com/Grez/Skeleton/tree/master/install
 
 ## API - [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
 
