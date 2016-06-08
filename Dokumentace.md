@@ -2,7 +2,7 @@
 
 See: https://github.com/Grez/Skeleton/tree/master/install
 
-## API
+## API - [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
 
 Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
 ### Teddy
