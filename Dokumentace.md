@@ -49,6 +49,7 @@ Skeleton si přes Composer natáhne několik knihoven: Teddy, Publisher (tyto dv
 
 ### Publisher
 - Composer nahrává věci do neveřejné `/vendor` složky => je potřeba je přesunout ven do `/www`, od toho je Publisher
+- popis configu je v [repozitáři](https://github.com/grez/publisher)
 
 ### Map
 - stará se o obsluhu mapy
