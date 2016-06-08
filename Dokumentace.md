@@ -2,7 +2,7 @@
 
 Viz zde: https://github.com/Grez/Skeleton/tree/master/install
 
-## API
+## Stručný popis API
 
 - [Dokumentace tříd vygenerovaná přes ApiGen](http://game.tombarton.cz/apigen/)
 - Skeleton si přes Composer nahraje několik knihoven: Teddy, Publisher (tyto dva potřebuje vždy), Map a WebSockets (dají se odstranit)
@@ -68,3 +68,5 @@ Viz zde: https://github.com/Grez/Skeleton/tree/master/install
 ### Teddy\Skeleton
 - spojuje všechny tyto knihovny dohromady
 - vezme jádro Teddy, ke kterému do hry na Main stránku vloží Mapu z `Map`, chat využívající WebSockets
+
+## Ukázka jak modifikovat Skeleton a udělat z něj funkční hru, např. v tomto PR https://github.com/Grez/Skeleton/pull/1
