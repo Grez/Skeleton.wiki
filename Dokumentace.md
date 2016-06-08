@@ -5,6 +5,11 @@ See: https://github.com/Grez/Skeleton/tree/master/install
 ## API
 
 ### Teddy
+
+- rozdělen na tři části IndexModule / AdminModule / GameModule
+- helpery pro templaty jsou v `Teddy\TemplateHelpers`
+- classy `\Game` extendují `\Teddy`, ale samotné `\Game` jsou prázdné (slouží pro modifikaci ve Skeletonu)
+
 **Správa uživatelů**
 
 - registrace, přihlašování `\Teddy\IndexModule\Presenters\HomepagePresenter`
@@ -27,7 +32,16 @@ See: https://github.com/Grez/Skeleton/tree/master/install
 - posílání zpráv na fórum, mazání, počet nepřečtených zpráv (celkově i jednotlivá fóra `Forum::countUnreadPostsForUser($user)`)
 
 **Logování**
-- systém o sobě umí sbírat informace `Teddy\Console\GenerateDetailedStatsCommand a GenerateDailyStatsCommand`, které ukládá do databáze a pak je v administraci umí zobrazit `Teddy\AdminModule\Components\StatsControl`
+- systém o sobě umí sbírat informace `Teddy\Console\GenerateDetailedStatsCommand a GenerateDailyStatsCommand`
 - `DetailedStats` sbírají každou minutu počet online/celkový/aktivní počet hráčů a zátěž serveru, `DailyStats` z toho pak o půlnoci udělají denní výcuc
-- `Teddy\Entities\Logs\UserLog` loguje akce uživatelů/adminů
+- ten se dá poté zobrazit v administraci pomocí `Teddy\AdminModule\Components\StatsControl` (využívá [Chart.js](https://github.com/chartjs/Chart.js))
+- `Teddy\Entities\Logs\UserLog` umožňuje logovat akce uživatelů/adminů (admin akce se poté zobrazují v `MainPresenter` v administraci)
+
+**Donate systém (Coins)**
+- umožňuje přidávat uživatelům "pytlíky se zlaťáky" `Teddy\Entities\Coins\`
+- zatím není na nic napojené, jen si drží informaci o počtu zlaťáků a má obslužné funkce typu `useCoins($amount, Player $player)`
+
+**Console**
+- využívá [Kdyby/Console](https://github.com/kdyby/console), základní třída `Teddy\Console\BaseCommand` pro Crony `Teddy\Console\CronCommand`
+- spouští se přes `php www/index.php __COMMAND__`
 
